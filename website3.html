@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MUNAM ELECTRIC</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+background:#020617;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+}
+
+.hero{
+height:80vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+background:linear-gradient(120deg,#2563eb,#06b6d4);
+animation:fade 4s infinite alternate;
+}
+
+@keyframes fade{
+from{opacity:0.8;}
+to{opacity:1;}
+}
+
+.hero h1{
+font-size:50px;
+}
+
+.hero p{
+margin-top:10px;
+font-size:18px;
+}
+
+.btn{
+margin-top:20px;
+padding:12px 25px;
+background:#020617;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:6px;
+}
+
+.container{
+padding:60px 10%;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.product{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+text-align:center;
+transition:0.3s;
+}
+
+.product:hover{
+transform:translateY(-10px);
+}
+
+button{
+padding:8px 15px;
+background:#06b6d4;
+border:none;
+color:white;
+margin-top:10px;
+cursor:pointer;
+border-radius:5px;
+}
+
+.cart{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+margin-top:30px;
+}
+
+.review{
+background:#020617;
+padding:60px 10%;
+text-align:center;
+}
+
+.review-box{
+background:#1e293b;
+padding:20px;
+margin:10px;
+border-radius:10px;
+}
+
+footer{
+background:#020617;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+iframe{
+width:100%;
+height:300px;
+border:0;
+margin-top:20px;
+}
+
+</style>
+
+<script>
+
+let cart=[];
+
+function addToCart(name,price){
+
+cart.push({name,price});
+
+showCart();
+
+}
+
+function showCart(){
+
+let items="";
+let total=0;
+
+cart.forEach(i=>{
+items+=i.name+" - ?"+i.price+"<br>";
+total+=i.price;
+});
+
+document.getElementById("items").innerHTML=items;
+document.getElementById("total").innerHTML="Total: ?"+total;
+
+}
+
+function whatsappOrder(){
+
+let text=document.getElementById("items").innerText;
+
+window.open("https://wa.me/919308168008?text=New Order:%0A"+text);
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">? MUNAM ELECTRIC</div>
+
+<nav>
+
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">Cart</a>
+<a href="#map">Location</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>MUNAM ELECTRIC</h1>
+
+<p>All Types of Electrical Products & Repairing</p>
+
+<p>Mob: 9308168008</p>
+
+<button class="btn">Order Now</button>
+
+</section>
+
+<section class="container" id="products">
+
+<h2>Product Gallery</h2>
+
+<div class="products">
+
+<div class="product">
+<h3>LED Bulb</h3>
+<p>?120</p>
+<button onclick="addToCart('LED Bulb',120)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Ceiling Fan</h3>
+<p>?1800</p>
+<button onclick="addToCart('Fan',1800)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Electric Wire</h3>
+<p>?900</p>
+<button onclick="addToCart('Wire',900)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Switch Board</h3>
+<p>?250</p>
+<button onclick="addToCart('Switch Board',250)">Add to Cart</button>
+</div>
+
+</div>
+
+<div class="cart" id="cart">
+
+<h2>Your Cart</h2>
+
+<p id="items"></p>
+
+<h3 id="total"></h3>
+
+<button onclick="whatsappOrder()">Order on WhatsApp</button>
+
+</div>
+
+</section>
+
+<section class="container" id="map">
+
+<h2>Shop Location</h2>
+
+<iframe src="https://maps.google.com/maps?q=biharsharif&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+
+</section>
+
+<section class="review">
+
+<h2>Customer Reviews</h2>
+
+<div class="review-box">
+????? Very good service and best price.
+</div>
+
+<div class="review-box">
+????? Quality electrical products available.
+</div>
+
+</section>
+
+<footer>
+
+<p>MUNAM ELECTRIC</p>
+
+<p>Mohalla Imadpur, Biharsharif Nalanda</p>
+
+<p>Mobile: 9308168008</p>
+
+</footer>
+
+</body>
+</html>
